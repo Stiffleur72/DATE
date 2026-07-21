@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Une question pour toi ❤️</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+
+    background:
+    linear-gradient(
+    135deg,
+    #ff9a9e,
+    #fad0c4,
+    #ffdde1
+    );
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+}
+
+
+/* COEURS QUI TOMBENT */
+
+.heart{
+
+position:absolute;
+top:-10%;
+font-size:25px;
+animation:fall linear infinite;
+opacity:.8;
+
+}
+
+
+@keyframes fall{
+
+0%{
+transform:translateY(-10vh) rotate(0deg);
+}
+
+100%{
+transform:translateY(110vh) rotate(360deg);
+}
+
+}
+
+
+
+/* ENVELOPPE */
+
+#letter{
+
+text-align:center;
+cursor:pointer;
+
+animation:bounce 2s infinite;
+
+}
+
+
+.envelope{
+
+font-size:100px;
+
+}
+
+
+
+@keyframes bounce{
+
+50%{
+transform:translateY(-15px);
+}
+
+}
+
+
+
+/* CARTE */
+
+.container{
+
+display:none;
+
+background:white;
+
+width:90%;
+max-width:520px;
+
+padding:35px;
+
+border-radius:30px;
+
+text-align:center;
+
+box-shadow:
+0 20px 50px rgba(0,0,0,.25);
+
+animation:appear .8s;
+
+}
+
+
+
+@keyframes appear{
+
+from{
+
+opacity:0;
+transform:translateY(50px);
+
+}
+
+to{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+}
+
+
+
+h1{
+
+color:#e91e63;
+
+font-size:30px;
+
+}
+
+
+
+.subtitle{
+
+color:#777;
+
+font-size:17px;
+
+line-height:1.5;
+
+}
+
+
+
+.progress{
+
+height:10px;
+
+background:#eee;
+
+border-radius:20px;
+
+margin:25px 0;
+
+overflow:hidden;
+
+}
+
+
+.progress span{
+
+display:block;
+
+height:100%;
+
+width:0%;
+
+background:
+linear-gradient(
+90deg,
+#ff4081,
+#e91e63
+);
+
+transition:.5s;
+
+}
+
+
+
+.question{
+
+font-size:20px;
+
+line-height:1.5;
+
+margin:25px 0;
+
+color:#333;
+
+}
+
+
+
+button{
+
+border:none;
+
+padding:15px;
+
+margin:8px;
+
+width:90%;
+
+border-radius:30px;
+
+font-size:17px;
+
+background:#ff4081;
+
+color:white;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+
+
+button:hover{
+
+transform:scale(1.06);
+
+box-shadow:
+0 8px 20px rgba(233,30,99,.3);
+
+}
+
+
+
+/* MUSIQUE */
+
+.music{
+
+position:absolute;
+
+bottom:20px;
+
+right:20px;
+
+background:white;
+
+padding:12px;
+
+border-radius:50%;
+
+cursor:pointer;
+
+font-size:25px;
+
+}
+
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- MUSIQUE -->
+
+<div class="music" onclick="playMusic()">
+🎵
+</div>
+
+
+<!-- COEURS -->
+
+<script>
+
+for(let i=0;i<25;i++){
+
+let h=document.createElement("div");
+
+h.className="heart";
+
+h.innerHTML="❤️";
+
+h.style.left=Math.random()*100+"%";
+
+h.style.animationDuration=
+(5+Math.random()*8)+"s";
+
+h.style.animationDelay=
+Math.random()*5+"s";
+
+document.body.appendChild(h);
+
+}
+
+</script>
+
+
+
+
+<!-- INTRODUCTION -->
+
+
+<div id="letter" onclick="openLetter()">
+
+<div class="envelope">
+💌
+</div>
+
+<h2>
+J'ai quelque chose<br>
+à te demander...
+</h2>
+
+<p>
+Clique pour ouvrir ❤️
+</p>
+
+</div>
+
+
+
+<!-- APPLICATION -->
+
+
+<div class="container" id="app">
+
+
+<h1>
+❤️ Une petite question...
+</h1>
+
+
+<div class="subtitle">
+
+Avant la question la plus importante,
+j'aimerais te poser quelques questions...
+
+</div>
+
+
+<div class="progress">
+
+<span id="bar"></span>
+
+</div>
+
+
+<div class="question" id="question">
+
+</div>
+
+
+<div id="choices">
+
+</div>
+
+
+</div>
+
+
+
+<audio id="music">
+
+<source src="musique.mp3" type="audio/mpeg">
+
+</audio>
+
+
+
+<script>
+
+
+function openLetter(){
+
+document.getElementById("letter").style.display="none";
+
+document.getElementById("app").style.display="block";
+
+}
+
+
+
+function playMusic(){
+
+let audio=document.getElementById("music");
+
+audio.play();
+
+}
+
+
+</script>
+
+
+</body>
+</html>
+<script>
+
+let step = 0;
+
+let answers = {};
+
+
+
+function openLetter(){
+
+document.getElementById("letter").style.display="none";
+
+document.getElementById("app").style.display="block";
+
+showQuestion();
+
+}
+
+
+
+function playMusic(){
+
+let audio=document.getElementById("music");
+
+audio.play();
+
+}
+
+
+
+
+const questions=[
+
+
+{
+text:
+"Pendant longtemps, la distance nous a empêchés de vivre certaines choses pleinement. Aujourd'hui que cet obstacle est derrière nous, penses-tu que nous sommes prêts à écrire un nouveau chapitre ensemble ?",
+
+choices:[
+"Oui, je pense que nous sommes prêts ❤️",
+"J'ai envie de découvrir ce chapitre avec toi"
+]
+
+},
+
+
+
+{
+text:
+"Pour moi, une belle relation c'est deux personnes qui avancent ensemble, qui se soutiennent dans leurs projets et dans les moments difficiles. Pourrais-tu imaginer construire cela avec moi ?",
+
+choices:[
+"Oui, j'aimerais être ce soutien ❤️",
+"Je veux avancer avec toi"
+]
+
+},
+
+
+
+{
+text:
+"Ton projet dans l'armée demandera du courage, des sacrifices et parfois des moments éloignés. Crois-tu que notre histoire pourrait être assez forte pour surmonter ces défis ?",
+
+choices:[
+"Oui, je crois en nous ❤️",
+"On trouvera toujours une solution"
+]
+
+},
+
+
+
+{
+text:
+"Quand tu repenses à nos discussions, nos moments de complicité et tout ce qu'on partage, quelle place occupent-ils dans ton cœur ?",
+
+choices:[
+"Ils comptent beaucoup pour moi ❤️",
+"Ils me rendent heureuse"
+]
+
+},
+
+
+
+{
+text:
+"Deux personnes qui se comprennent, se font confiance et aiment passer du temps ensemble méritent-elles de donner une chance à leur histoire ?",
+
+choices:[
+"Oui, je le pense ❤️",
+"Oui, sans hésiter"
+]
+
+}
+
+
+];
+
+
+
+
+
+
+function showQuestion(){
+
+
+let q=questions[step];
+
+
+document.getElementById("bar").style.width=
+((step/questions.length)*100)+"%";
+
+
+
+let questionBox=
+document.getElementById("question");
+
+
+questionBox.style.animation="none";
+
+
+setTimeout(()=>{
+
+
+questionBox.innerHTML=q.text;
+
+
+questionBox.style.animation="appear .6s";
+
+
+},100);
+
+
+
+let choices=document.getElementById("choices");
+
+choices.innerHTML="";
+
+
+
+q.choices.forEach(choice=>{
+
+
+let btn=document.createElement("button");
+
+btn.innerHTML=choice;
+
+
+btn.onclick=function(){
+
+
+answers[step]=choice;
+
+
+step++;
+
+
+if(step < questions.length){
+
+showQuestion();
+
+}
+
+else{
+
+finalQuestion();
+
+}
+
+
+
+};
+
+
+choices.appendChild(btn);
+
+
+
+});
+
+
+}
+
+
+
+
+
+function finalQuestion(){
+
+
+document.getElementById("bar").style.width="100%";
+
+
+document.getElementById("question").innerHTML=
+
+
+`
+
+<div style="font-size:70px">
+❤️
+</div>
+
+
+Après toutes ces réponses...
+
+
+<br><br>
+
+
+Il reste une dernière question...
+
+
+<br><br>
+
+
+<b>
+Eva veux-tu être ma copine ?
+</b>
+
+
+`;
+
+
+
+document.getElementById("choices").innerHTML=
+
+
+`
+
+<button onclick="yesAnswer()">
+
+OUI ❤️
+
+</button>
+
+
+<button id="noButton" onmouseover="escapeNo()">
+
+NON 😢
+
+</button>
+
+
+`;
+
+
+
+}
+
+
+
+
+
+
+
+function escapeNo(){
+
+
+let btn=document.getElementById("noButton");
+
+
+btn.style.position="absolute";
+
+
+btn.style.left=
+Math.random()*70+"%";
+
+
+btn.style.top=
+Math.random()*70+"%";
+
+
+}
+
+
+
+
+
+
+
+function yesAnswer(){
+
+
+createHeartsExplosion();
+
+
+
+document.getElementById("app").innerHTML=
+
+
+`
+
+<h1>
+🎉 Félicitations ❤️
+</h1>
+
+
+<div style="font-size:60px">
+💖
+</div>
+
+
+<p>
+
+Excellente décision Madame 😌❤️
+
+<br><br>
+
+Maintenant que tu es officiellement ma copine...
+
+<br><br>
+
+Il reste une dernière mission :
+
+<br><br>
+
+<b>
+Organiser notre premier rendez-vous 😍
+</b>
+
+</p>
+
+
+<button onclick="restaurant()">
+🍝 Restaurant
+</button>
+
+
+<button onclick="cinema()">
+🎬 Cinéma
+</button>
+
+
+<button onclick="activite()">
+🎳 Activité amusante
+</button>
+
+
+<button onclick="idea()">
+✨ J'ai une meilleure idée
+</button>
+
+
+`;
+
+}
+
+
+
+
+
+
+function createHeartsExplosion(){
+
+
+for(let i=0;i<50;i++){
+
+
+let h=document.createElement("div");
+
+
+h.innerHTML="❤️";
+
+
+h.style.position="fixed";
+
+
+h.style.left="50%";
+
+h.style.top="50%";
+
+
+h.style.fontSize=
+(20+Math.random()*40)+"px";
+
+
+h.style.transition="2s";
+
+
+document.body.appendChild(h);
+
+
+
+setTimeout(()=>{
+
+
+h.style.transform=
+`
+translate(
+${Math.random()*600-300}px,
+${Math.random()*600-300}px
+)
+rotate(360deg)
+`;
+
+
+h.style.opacity=0;
+
+
+},100);
+
+
+
+}
+
+
+}
+
+
+
+
+
+</script>
+
+let dateChoice = "";
+let timeChoice = "";
+
+
+
+function restaurant(){
+
+document.getElementById("app").innerHTML=`
+
+<h1>🍝 Restaurant</h1>
+
+<p>
+Quelle ambiance aimerais-tu pour notre premier dîner ?
+</p>
+
+
+<button onclick="saveDate('🥂 Gastronomie raffinée')">
+🥂 Gastronomie raffinée
+</button>
+
+
+<button onclick="saveDate('🌍 Cuisine africaine')">
+🌍 Cuisine africaine
+</button>
+
+
+<button onclick="saveDate('🥢 Cuisine chinoise')">
+🥢 Cuisine chinoise
+</button>
+
+`;
+
+}
+
+
+
+
+function cinema(){
+
+document.getElementById("app").innerHTML=`
+
+<h1>🎬 Cinéma</h1>
+
+<p>
+Quel genre de soirée cinéma te ferait plaisir ?
+</p>
+
+
+<button onclick="saveDate('❤️ Film romantique')">
+❤️ Romance
+</button>
+
+
+<button onclick="saveDate('😂 Comédie')">
+😂 Comédie
+</button>
+
+
+<button onclick="saveDate('🔥 Action / Aventure')">
+🔥 Action
+</button>
+
+
+<button onclick="saveDate('😱 Thriller')">
+😱 Thriller
+</button>
+
+
+<button onclick="saveDate('✨ Surprise')">
+✨ Surprise
+</button>
+
+
+`;
+
+}
+
+
+
+
+function activite(){
+
+document.getElementById("app").innerHTML=`
+
+<h1>🎳 Activité amusante</h1>
+
+
+<p>
+Choisis notre défi 😄
+</p>
+
+
+<button onclick="saveDate('🎳 Bowling')">
+🎳 Bowling
+</button>
+
+
+<button onclick="saveDate('🕹️ Arcade')">
+🕹️ Arcade
+</button>
+
+
+`;
+
+}
+
+
+
+
+function idea(){
+
+document.getElementById("app").innerHTML=`
+
+<h1>✨ Ton idée</h1>
+
+
+<p>
+Je veux découvrir ce que tu imagines ❤️
+</p>
+
+
+<textarea 
+id="ideaText"
+placeholder="Écris ton idée ici..."
+style="
+width:90%;
+height:100px;
+border-radius:15px;
+padding:15px;
+font-size:16px;
+">
+
+</textarea>
+
+
+<br>
+
+
+<button onclick="saveDate(
+document.getElementById('ideaText').value
+)">
+Valider ❤️
+</button>
+
+
+`;
+
+}
+
+
+
+
+function saveDate(choice){
+
+
+dateChoice=choice;
+
+
+chooseDay();
+
+
+}
+
+
+
+
+function chooseDay(){
+
+
+document.getElementById("app").innerHTML=`
+
+<h1>📅 Choisis notre jour</h1>
+
+
+<p>
+Quand souhaites-tu qu'on partage ce moment ?
+</p>
+
+
+<button onclick="chooseTime('Jeudi')">
+📅 Jeudi prochain
+</button>
+
+
+<button onclick="chooseTime('Vendredi')">
+📅 Vendredi prochain
+</button>
+
+
+`;
+
+}
+
+
+
+
+function chooseTime(day){
+
+
+if(day=="Jeudi"){
+
+
+document.getElementById("app").innerHTML=`
+
+<h1>📅 Jeudi</h1>
+
+
+<p>
+Quel moment préfères-tu ?
+</p>
+
+
+<button onclick="finishDate('Jeudi - Journée complète')">
+🌞 Journée complète
+</button>
+
+
+<button onclick="finishDate('Jeudi - Après-midi')">
+☀️ Après-midi
+</button>
+
+
+`;
+
+}
+
+
+
+else{
+
+
+document.getElementById("app").innerHTML=`
+
+<h1>📅 Vendredi</h1>
+
+
+<p>
+Quel moment préfères-tu ?
+</p>
+
+
+<button onclick="finishDate('Vendredi - Après-midi')">
+☀️ Après-midi
+</button>
+
+
+<button onclick="finishDate('Vendredi - Soirée')">
+🌙 Soirée
+</button>
+
+
+`;
+
+}
+
+
+}
+
+
+
+
+
+
+function finishDate(time){
+
+
+timeChoice=time;
+
+
+
+document.getElementById("app").innerHTML=`
+
+<h1>
+💌 Notre rendez-vous est confirmé ❤️
+</h1>
+
+
+<div style="font-size:60px">
+🥰
+</div>
+
+
+
+<p>
+
+J'ai hâte de partager ce moment avec toi.
+
+<br><br>
+
+
+<b>
+Notre programme :
+</b>
+
+
+<br><br>
+
+
+✨ ${dateChoice}
+
+
+<br>
+
+
+📅 ${timeChoice}
+
+
+<br><br>
+
+
+Prépare ton plus beau sourire...
+
+<br><br>
+
+
+Parce que ce sera le début d'un beau souvenir ❤️
+
+
+</p>
+
+
+<button onclick="restart()">
+
+Relire notre histoire ❤️
+
+</button>
+
+
+`;
+
+
+
+}
+
+
+
+
+function restart(){
+
+location.reload();
+
+}
